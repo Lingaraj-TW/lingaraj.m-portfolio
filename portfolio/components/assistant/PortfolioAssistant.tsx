@@ -17,6 +17,7 @@ import {
   type AssistantAction,
 } from "@/lib/assistant/portfolio-knowledge";
 import { cn } from "@/lib/cn";
+import { resumeDownload } from "@/lib/resume";
 import { scrollToSectionId } from "@/lib/scroll-to-section";
 
 type Message = {
@@ -209,8 +210,8 @@ export function PortfolioAssistant() {
   function handleActionClick(action: AssistantAction) {
     if (action.download) {
       const a = document.createElement("a");
-      a.href = action.href;
-      a.download = "Linga_Raj_M_Resume.pdf";
+      a.href = resumeDownload.href;
+      a.download = resumeDownload.filename;
       a.click();
       return;
     }
