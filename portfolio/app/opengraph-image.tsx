@@ -22,9 +22,9 @@ export default async function OpenGraphImage() {
   let photoSrc: string | null = null;
   try {
     const buf = await readFile(
-      join(process.cwd(), "public/images/profile-photo.jpg"),
+      join(process.cwd(), "public/images/profile-photo.png"),
     );
-    photoSrc = `data:image/jpeg;base64,${buf.toString("base64")}`;
+    photoSrc = `data:image/png;base64,${buf.toString("base64")}`;
   } catch {
     photoSrc = null;
   }
@@ -38,7 +38,7 @@ export default async function OpenGraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          padding: "56px 64px",
+          padding: "52px 58px",
           background:
             "linear-gradient(135deg, #09080F 0%, #141026 55%, #1B112E 100%)",
           color: "#F8FAFC",
@@ -58,12 +58,11 @@ export default async function OpenGraphImage() {
             style={{
               display: "flex",
               alignItems: "center",
-              gap: "12px",
-              padding: "10px 20px",
+              padding: "9px 18px",
               borderRadius: "999px",
               border: "1px solid rgba(192, 132, 252, 0.35)",
               background: "rgba(147, 51, 234, 0.16)",
-              fontSize: "20px",
+              fontSize: "19px",
               fontWeight: 600,
               color: "#E9D5FF",
             }}
@@ -72,7 +71,7 @@ export default async function OpenGraphImage() {
           </div>
           <div
             style={{
-              fontSize: "20px",
+              fontSize: "19px",
               color: "#C4B5D4",
               fontWeight: 500,
             }}
@@ -86,7 +85,7 @@ export default async function OpenGraphImage() {
           style={{
             display: "flex",
             alignItems: "center",
-            gap: "44px",
+            gap: "42px",
             width: "100%",
           }}
         >
@@ -94,8 +93,10 @@ export default async function OpenGraphImage() {
             <div
               style={{
                 display: "flex",
-                width: "176px",
-                height: "176px",
+                alignItems: "center",
+                justifyContent: "center",
+                width: "184px",
+                height: "184px",
                 borderRadius: "999px",
                 padding: "5px",
                 background: "linear-gradient(135deg, #9333EA 0%, #EC4899 100%)",
@@ -106,11 +107,11 @@ export default async function OpenGraphImage() {
               <img
                 src={photoSrc}
                 alt="Linga Raj M"
-                width={166}
-                height={166}
+                width={174}
+                height={174}
                 style={{
-                  width: "166px",
-                  height: "166px",
+                  width: "174px",
+                  height: "174px",
                   borderRadius: "999px",
                   objectFit: "cover",
                 }}
@@ -139,7 +140,7 @@ export default async function OpenGraphImage() {
             </div>
             <div
               style={{
-                fontSize: "30px",
+                fontSize: "29px",
                 fontWeight: 600,
                 color: "#C084FC",
                 lineHeight: 1.25,
@@ -165,8 +166,8 @@ export default async function OpenGraphImage() {
         <div
           style={{
             display: "flex",
-            flexWrap: "wrap",
-            gap: "12px",
+            flexWrap: "nowrap",
+            gap: "10px",
           }}
         >
           {CAPABILITIES.map((pill) => (
@@ -174,11 +175,14 @@ export default async function OpenGraphImage() {
               key={pill}
               style={{
                 display: "flex",
-                padding: "10px 18px",
+                alignItems: "center",
+                justifyContent: "center",
+                padding: "10px 16px",
                 borderRadius: "999px",
                 border: "1px solid rgba(255, 255, 255, 0.14)",
                 background: "rgba(255, 255, 255, 0.06)",
-                fontSize: "19px",
+                fontSize: "17px",
+                lineHeight: 1,
                 fontWeight: 500,
                 color: "#F1F5F9",
               }}
