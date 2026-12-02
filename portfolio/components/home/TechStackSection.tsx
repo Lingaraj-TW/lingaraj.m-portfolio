@@ -10,10 +10,11 @@ const AI_WRITING_MARQUEE = {
   tools: [
     { id: "claude-ai", name: "Claude AI" },
     { id: "chatgpt", name: "ChatGPT" },
-    { id: "grammarly", name: "Grammarly" },
-    { id: "notion-ai", name: "Notion AI" },
+    { id: "copilot-studio", name: "Microsoft Copilot Studio" },
     { id: "cursor", name: "Cursor" },
     { id: "github-copilot", name: "GitHub Copilot" },
+    { id: "grammarly", name: "Grammarly" },
+    { id: "notion-ai", name: "Notion AI" },
   ] satisfies MarqueePillData[],
 };
 

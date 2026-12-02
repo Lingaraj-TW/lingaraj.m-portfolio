@@ -158,6 +158,8 @@ export function BrandIcon({ icon, className }: BrandIconProps) {
       return wrap(<CdnIcon slug="confluence" hex="172B4D" darkHex="FFFFFF" />);
     case "docusaurus":
       return wrap(<CdnIcon slug="docusaurus" hex="3ECC5F" />);
+    case "hugo":
+      return wrap(<CdnIcon slug="hugo" hex="FF4088" />);
     case "swagger":
       return wrap(<CdnIcon slug="swagger" hex="85EA2D" />);
     case "postman":

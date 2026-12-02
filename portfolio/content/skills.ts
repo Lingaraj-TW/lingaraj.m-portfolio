@@ -4,6 +4,7 @@ export type TechIconKey =
   | "document360"
   | "madcap-flare"
   | "docusaurus"
+  | "hugo"
   | "robohelp"
   | "arbortext"
   | "ms-word"
@@ -97,6 +98,14 @@ export const techStackSection = {
           label: "Docs site",
           badge: "primary",
           featured: true,
+          proficiency: 5,
+        },
+        {
+          id: "hugo",
+          name: "Hugo",
+          icon: "hugo",
+          label: "Static Docs",
+          badge: "primary",
           proficiency: 5,
         },
         {

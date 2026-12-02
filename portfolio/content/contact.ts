@@ -1,4 +1,4 @@
-/** Portfolio card — set NEXT_PUBLIC_SITE_URL after Vercel deploy (e.g. https://lingarajm.vercel.app). */
+/** Portfolio card — set NEXT_PUBLIC_SITE_URL after Vercel deploy (e.g. https://lingaraj-m-portfolio.vercel.app). */
 export function getPortfolioContactLink(): { value: string; href: string } {
   const raw =
     process.env.NEXT_PUBLIC_SITE_URL?.trim() ||
@@ -9,7 +9,7 @@ export function getPortfolioContactLink(): { value: string; href: string } {
     ? raw.startsWith("http")
       ? raw.replace(/\/$/, "")
       : `https://${raw.replace(/\/$/, "")}`
-    : "https://your-name.vercel.app";
+    : "https://lingaraj-m-portfolio.vercel.app";
 
   return {
     href,
@@ -77,8 +77,8 @@ export const contactPage = {
     {
       icon: "globe" as const,
       label: "Portfolio",
-      value: "your-name.vercel.app",
-      href: "https://your-name.vercel.app",
+      value: "lingaraj-m-portfolio.vercel.app",
+      href: "https://lingaraj-m-portfolio.vercel.app",
       external: true,
     },
     {
@@ -121,11 +121,11 @@ export const quickFacts = {
       accent: true,
       values: [
         {
-          text: "ChatGPT · Claude AI · Grammarly Business · Notion AI",
+          text: "Claude AI · ChatGPT · Microsoft Copilot Studio · Cursor",
           muted: true,
         },
         {
-          text: "Cursor · GitHub Copilot · Copilot Studio Agents",
+          text: "AI Agents · Grammarly Business · Notion AI",
           muted: true,
         },
       ],
@@ -134,7 +134,7 @@ export const quickFacts = {
       label: "Formats",
       values: [
         {
-          text: "Docs-as-Code · XML · DITA · Markdown · OpenAPI · JSON · YAML",
+          text: "Docs-as-Code · Hugo · Docusaurus · XML · DITA · Markdown · OpenAPI · JSON · YAML",
           muted: true,
         },
       ],

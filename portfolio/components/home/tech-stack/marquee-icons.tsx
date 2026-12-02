@@ -125,6 +125,13 @@ export function MarqueePillIcon({ toolId, className }: MarqueePillIconProps) {
           className={className}
         />
       );
+    case "hugo":
+      return (
+        <CdnLogo
+          src="https://cdn.simpleicons.org/hugo"
+          className={className}
+        />
+      );
     case "document360":
       return (
         <AssetLogo src={STACK_LOGOS.document360} className={className} />
@@ -265,6 +272,13 @@ export function MarqueePillIcon({ toolId, className }: MarqueePillIconProps) {
           src="https://cdn.simpleicons.org/githubcopilot"
           invertDark
           className={className}
+        />
+      );
+    case "copilot-studio":
+      return (
+        <InitialsLogo
+          text="CS"
+          className={cn("bg-accent/15 text-accent", className)}
         />
       );
     case "snagit":

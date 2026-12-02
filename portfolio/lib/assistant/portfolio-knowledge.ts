@@ -253,10 +253,10 @@ export function answerPortfolioQuestion(query: string): AssistantReplyPayload {
     };
   }
 
-  if (includesAny(q, ["cognizant", "trizetto", "qnxt", "current role", "present"])) {
+  if (includesAny(q, ["cognizant", "trizetto", "qnxt", "current role", "present", "hugo"])) {
     return {
       reply:
-        "Since Oct 2024, Linga has served as **Senior Technical Writer** at **Cognizant** (Chennai) for TriZetto QNXT (Healthcare SaaS). He owns the end-to-end documentation lifecycle and writes REST API docs using Swagger/OpenAPI and Postman alongside Agile engineering and QA teams.",
+        "Since Oct 2024, Linga has served as **Senior Technical Writer (Senior Associate)** at **Cognizant Technology Solutions** (Chennai) for TriZetto QNXT (Healthcare SaaS). He owns the end-to-end documentation lifecycle, writes REST API docs with Swagger/OpenAPI and Postman, built multiple **AI agents** (Technical Writer Support Agent, Release Notes Generator, Communications Agent, API Documentation Agents), and implemented a **Hugo, VS Code, and Git** Docs-as-Code portal.",
       action: { label: "View Experience", href: "#experience", sectionId: "experience" },
       followUps,
     };
@@ -291,7 +291,7 @@ export function answerPortfolioQuestion(query: string): AssistantReplyPayload {
   if (includesAny(q, ["achievement", "highlight", "impact", "sole"])) {
     return {
       reply:
-        "Key highlights:\n- **Independent ownership:** Sole Technical Writer at both Evora and Grab A Grub.\n- **Knowledge base from scratch:** Built EvoSuite's Document360 KB (IA, taxonomy, templates, governance).\n- **Developer & AI workflows:** Delivered OpenAPI/REST docs and introduced reusable templates + AI-assisted authoring.",
+        "Key highlights:\n- **AI agents & automation:** Built Technical Writer Support, Release Notes Generator, Communications, and API Documentation Agents.\n- **Docs-as-Code portal:** Implemented a Hugo, Git, and VS Code publishing workflow at Cognizant.\n- **Knowledge base from scratch:** Built EvoSuite's Document360 KB (IA, taxonomy, templates, governance) and led documentation as sole Technical Writer across two organizations (plus DE/ES localization).",
       action: { label: "View Experience", href: "#experience", sectionId: "experience" },
       followUps,
     };
@@ -300,16 +300,16 @@ export function answerPortfolioQuestion(query: string): AssistantReplyPayload {
   if (includesAny(q, ["experience", "work", "career", "background", "year", "history"])) {
     return {
       reply:
-        "Linga has **8+ years** of experience leading end-to-end documentation across Healthcare SaaS, SAP ERP, and B2B/e-commerce:\n- **Cognizant** (Oct 2024–Present): Senior Technical Writer — TriZetto QNXT & REST API docs\n- **Evora IT Solutions** (2022–2024): Sole Technical Writer — EvoSuite & Document360 KB\n- **Grab A Grub** (2021–2022): Sole Technical Writer — Web/mobile & PRDs/BRDs\n- **CADES Studec** (2018–2021): Technical Writer — XML/DITA structured authoring",
+        "Linga has **8+ years** of experience leading end-to-end documentation across Healthcare SaaS, SAP ERP, and B2B/e-commerce:\n- **Cognizant** (Oct 2024–Present): Senior Technical Writer — TriZetto QNXT, REST API docs, AI agents & Hugo Docs-as-Code\n- **Evora IT Solutions** (2022–2024): Sole Technical Writer — EvoSuite, Document360 KB & DE/ES localization\n- **Grab A Grub** (2021–2022): Sole Technical Writer — Web/mobile & PRDs/BRDs\n- **Cades Studec** (2018–2021): Technical Writer — XML/DITA structured authoring",
       action: { label: "View Experience", href: "#experience", sectionId: "experience" },
       followUps,
     };
   }
 
-  if (includesAny(q, ["ai ", "ai&", "ai &", "chatgpt", "claude", "copilot", "cursor", "notion"])) {
+  if (includesAny(q, ["ai ", "ai&", "ai &", "chatgpt", "claude", "copilot", "cursor", "notion", "agent"])) {
     return {
       reply:
-        "Linga integrates AI across authoring and developer documentation workflows using **ChatGPT, Claude AI, Grammarly Business, Notion AI, Cursor, GitHub Copilot, and Copilot Studio Agents**, paired with **Confluence, Document360, Docusaurus, MadCap Flare, Snagit, and Camtasia**.",
+        "Linga builds **AI agents** (Technical Writer Support Agent, Release Notes Generator, Communications Agent, API Documentation Agents) and uses **Claude, ChatGPT, Microsoft Copilot Studio, Cursor, GitHub Copilot, Grammarly Business, and Notion AI**, paired with **Hugo, Docusaurus, Document360, Confluence, MadCap Flare, Snagit, and Camtasia**.",
       action: { label: "Explore Skills", href: "#skills", sectionId: "skills" },
       followUps,
     };
@@ -318,7 +318,7 @@ export function answerPortfolioQuestion(query: string): AssistantReplyPayload {
   if (includesAny(q, ["api", "swagger", "openapi", "postman", "docs-as-code", "docs as code", "skill", "tool", "stack", "diataxis"])) {
     return {
       reply:
-        "His core technical stack spans **Swagger/OpenAPI, Postman, GitHub, Azure DevOps, VS Code**, and **Docs-as-Code** (`Markdown`, `XML`, `DITA`, `JSON`, `YAML`, `HTML5/CSS3`), along with **Confluence, Document360, Docusaurus, MadCap Flare, Adobe RoboHelp**, and **Diátaxis / Information Architecture**.",
+        "His core technical stack spans **Swagger/OpenAPI, Postman, Git, GitHub, Azure DevOps, VS Code**, and **Docs-as-Code** (`Hugo`, `Docusaurus`, `Markdown`, `XML`, `DITA`, `JSON`, `YAML`, `HTML5/CSS3`), along with **Confluence, Document360, MadCap Flare, Adobe RoboHelp, Arbortext Editor**, and **Diátaxis / Information Architecture**.",
       action: { label: "Explore Skills", href: "#skills", sectionId: "skills" },
       followUps,
     };

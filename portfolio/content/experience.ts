@@ -21,18 +21,18 @@ export const experiencePage = {
   metadata: {
     title: "Experience",
     description:
-      "Technical writing across healthcare SaaS, SAP ERP, e-commerce, and enterprise B2B — developer documentation, API references, Docs-as-Code, and knowledge management.",
+      "Technical writing across healthcare SaaS, SAP ERP, and e-commerce — developer documentation, API references, Docs-as-Code (Hugo, Git), and AI documentation agents.",
   },
   heading: "Experience",
   homeIntro:
-    "Eight-plus years leading end-to-end documentation for enterprise software — independently owning planning, authoring, reviews, and publishing across Healthcare and SAP ERP products, with a focus on developer documentation, API references, and Docs-as-Code.",
+    "Eight-plus years leading end-to-end documentation for enterprise software — independently owning planning, authoring, reviews, and publishing across Healthcare and SAP ERP products, with a focus on developer documentation, API references, Docs-as-Code, and AI agents.",
   educationHeading: "Education",
 };
 
 export const experience: ExperienceEntry[] = [
   {
-    org: "Cognizant",
-    orgContext: "TriZetto QNXT · Healthcare SaaS",
+    org: "Cognizant Technology Solutions",
+    orgContext: "TriZetto QNXT · Healthcare SaaS Platform",
     role: "Senior Technical Writer",
     roleDetail: "Senior Associate",
     employmentType: "Full-time",
@@ -44,20 +44,26 @@ export const experience: ExperienceEntry[] = [
       "API Documentation",
       "Swagger / OpenAPI",
       "Postman",
-      "Implementation Guides",
-      "Release Notes",
+      "AI Agents",
+      "Docs-as-Code",
+      "Hugo",
+      "Git · VS Code",
+      "Docusaurus",
       "Azure DevOps",
       "Confluence",
+      "Claude",
     ],
     bullets: [
-      "Independently own the end-to-end documentation lifecycle for TriZetto QNXT releases — planning, authoring, SME reviews, publishing, and post-release maintenance aligned to product milestones.",
-      "Develop REST API documentation with Swagger/OpenAPI and Postman, covering endpoints, request/response models, authentication, and integration workflows for enterprise healthcare deployments.",
-      "Partner with product managers, engineers, QA, and SMEs through Agile sprint and release planning; mentor writers on standards, style guides, and peer review practices.",
+      "Independently own the end-to-end documentation lifecycle for TriZetto QNXT Healthcare SaaS releases, including planning, content development, technical reviews, publishing, and post-release maintenance.",
+      "Develop REST API and web services documentation using Swagger/OpenAPI and Postman, covering endpoints, request/response models, authentication, and integration workflows.",
+      "Designed and developed multiple AI agents to automate technical documentation workflows — including a Technical Writer Support Agent, Release Notes Generator, Communications Agent, and API Documentation Agents.",
+      "Lead the AI-assisted API documentation initiative and implemented a Docs-as-Code workflow using Hugo, Visual Studio Code, and Git for version-controlled publishing to a customer-facing documentation portal.",
+      "Partner with Product Managers, Software Engineers, QA Engineers, and SMEs in Agile sprint/release planning; lead SME review cycles and mentor writers on style guide compliance and peer review.",
     ],
   },
   {
-    org: "Evora IT Solutions",
-    orgContext: "EvoSuite · SAP ERP SaaS",
+    org: "Evora IT Solutions Pvt. Ltd.",
+    orgContext: "EvoSuite · SAP ERP SaaS Platform",
     role: "Technical Writer",
     employmentType: "Full-time",
     period: "Jun 2022 – Oct 2024",
@@ -73,13 +79,14 @@ export const experience: ExperienceEntry[] = [
       "Jira · Confluence",
     ],
     bullets: [
-      "Served as sole Technical Writer for EvoSuite, owning the complete documentation lifecycle from planning and information gathering through publishing and maintenance.",
-      "Designed and launched a customer-facing knowledge base in Document360 — information architecture, navigation, taxonomy, templates, and documentation standards from scratch.",
-      "Delivered installation, configuration, administrator, and troubleshooting guides aligned to Agile releases; produced English source documentation for German and Spanish localization.",
+      "Served as sole Technical Writer for the EvoSuite product suite, independently owning the documentation lifecycle from planning and information gathering through authoring, publishing, and ongoing maintenance.",
+      "Designed and launched a customer-facing knowledge base from scratch using Document360 — defining information architecture, navigation, taxonomy, templates, and documentation standards.",
+      "Created installation, configuration, and administrator guides, release notes, troubleshooting guides, and FAQs aligned with Agile sprint releases, and performed hands-on product validation before publication.",
+      "Produced English source documentation for German and Spanish localization, collaborating with translation teams to ensure technical accuracy and terminology consistency.",
     ],
   },
   {
-    org: "Grab A Grub Services",
+    org: "Grab A Grub Services Pvt. Ltd.",
     role: "Technical Writer",
     employmentType: "Full-time",
     period: "Aug 2021 – Jun 2022",
@@ -94,12 +101,12 @@ export const experience: ExperienceEntry[] = [
     ],
     bullets: [
       "Served as sole Technical Writer for web and mobile products, owning documentation from SME requirement gathering through publishing and ongoing maintenance.",
-      "Partnered with product managers, business analysts, engineers, QA, and UX on feature discussions, UI reviews, and sprint activities to ship release-ready documentation.",
-      "Created user guides, functional specifications, knowledge base articles, PRDs, BRDs, and process documentation for internal teams and end users.",
+      "Partnered with Product Managers, Business Analysts, Engineers, QA, and UI/UX Designers on feature discussions, UI reviews, and sprint activities to ship release-ready documentation.",
+      "Created user guides, functional specifications, release notes, knowledge base articles, PRDs, BRDs, and process documentation for internal teams and end users.",
     ],
   },
   {
-    org: "CADES Studec Technologies",
+    org: "Cades Studec Technologies India Pvt. Ltd.",
     role: "Technical Writer",
     employmentType: "Full-time",
     period: "Mar 2018 – Aug 2021",
@@ -123,5 +130,5 @@ export const experience: ExperienceEntry[] = [
 export const education = {
   degree: "Bachelor of Engineering (B.E.)",
   school: "Adhiyamaan College of Engineering · Hosur",
-  period: "2013–2017 · CGPA 8.0",
+  period: "2013–2017 · CGPA 8.0/10",
 };

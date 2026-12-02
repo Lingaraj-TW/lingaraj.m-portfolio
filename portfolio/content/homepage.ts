@@ -35,20 +35,20 @@ export const achievementsSection = {
 
 export const highlights = [
   {
-    icon: "award" as const,
-    title: "Independent documentation ownership",
-    body: "Served as sole Technical Writer at Evora and Grab A Grub, independently leading planning, content strategy, authoring, publishing, and maintenance with minimal supervision.",
+    icon: "bot" as const,
+    title: "AI agents & automated doc workflows",
+    body: "Designed and implemented multiple AI agents — including a Technical Writer Support Agent, Release Notes Generator, Communications Agent, and API Documentation Agents — plus AI-assisted API workflows.",
     featured: true,
   },
   {
     icon: "trendingUp" as const,
-    title: "Knowledge base from scratch",
-    body: "Designed and built a customer-facing Document360 knowledge base for EvoSuite — information architecture, taxonomy, navigation, templates, and documentation governance.",
+    title: "Docs-as-Code & Document360 KB from scratch",
+    body: "Implemented a Hugo, Git, and VS Code Docs-as-Code publishing workflow at Cognizant, and designed EvoSuite's Document360 knowledge base from scratch with IA, taxonomy, templates, and governance.",
   },
   {
-    icon: "bot" as const,
-    title: "Developer docs & AI-assisted workflows",
-    body: "Delivered API documentation, implementation guides, and troubleshooting content that improved customer self-service; introduced reusable templates and AI-assisted authoring for consistency.",
+    icon: "award" as const,
+    title: "Independent ownership & localization",
+    body: "Served as sole Technical Writer across two organizations (Evora and Grab A Grub), owning end-to-end documentation lifecycles and delivering English source content for German and Spanish localization.",
   },
 ] as const;
 
