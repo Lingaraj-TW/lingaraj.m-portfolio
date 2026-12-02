@@ -6,6 +6,7 @@ import { AppBackground } from "@/components/layout/AppBackground";
 import { MobileBottomNav } from "@/components/layout/MobileBottomNav";
 import { PageFadeIn } from "@/components/shared/PageFadeIn";
 import { ThemeBootstrapScript } from "@/components/theme/ThemeBootstrapScript";
+import { getPortfolioContactLink } from "@/content/contact";
 import "./globals.css";
 import { DEFAULT_THEME } from "@/lib/theme";
 
@@ -28,13 +29,41 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const siteUrl = getPortfolioContactLink().href;
+const siteTitle =
+  "Linga Raj M — Senior Technical Writer & AI Documentation Engineer";
+const siteDescription =
+  "Portfolio of Linga Raj M — 8+ years building SaaS documentation, REST API references, Docs-as-Code portals (Hugo, Docusaurus, Git), and AI documentation agents.";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
-    default: "Linga Raj M — Senior Technical Writer & Documentation Strategist",
+    default: siteTitle,
     template: "Linga Raj M | %s",
   },
-  description:
-    "Portfolio of Linga Raj M — Documentation Platform Strategist & Senior Technical Writer specializing in Docs-as-Code, API documentation, and AI-powered knowledge systems.",
+  description: siteDescription,
+  keywords: [
+    "Linga Raj M",
+    "Senior Technical Writer",
+    "AI Documentation Engineer",
+    "API Documentation",
+    "Docs-as-Code",
+    "SaaS Documentation",
+    "Swagger OpenAPI",
+    "Technical Writing Portfolio",
+  ],
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: "Linga Raj M — Portfolio",
+    title: siteTitle,
+    description: siteDescription,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteTitle,
+    description: siteDescription,
+  },
   icons: {
     icon: [{ url: "/favicon.png", type: "image/png" }],
     apple: [{ url: "/favicon.png", type: "image/png" }],
