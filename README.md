@@ -1,75 +1,52 @@
-# ProDoc
+# Portfolio & ProDoc — Divided Websites
 
-Portfolio + **documentation ecosystem** for **Linga Raj M** (Senior Technical Writer): a marketing site plus six connected product concepts — three with live demos in this repo.
+This repository has been split into **two standalone Next.js websites** so each can be hosted independently:
 
-See **[CODEBASE_STRUCTURE.md](./CODEBASE_STRUCTURE.md)** for the folder map and **[SCOPE.md](./SCOPE.md)** for build scope and portfolio notes.
+| Folder | Website | Purpose |
+|--------|---------|---------|
+| [`portfolio/`](./portfolio) | **Linga Raj M — Portfolio** | Personal portfolio, experience timeline, skills/tech stack, resume download, and contact form (`/api/contact`). |
+| [`prodoc/`](./prodoc) | **ProDoc — Documentation Intelligence Platform** | Standalone product suite: ProDoc (`/products/prodoc`, `/documentation`, `/docs`), ProAssist, ProFeed (`/profeed`), ProInsights (`/proinsights`), and ProAPI (`/proapi`). |
 
-## Products
+---
 
-| Product | What it is | Marketing page | Live in this app |
-|---------|------------|----------------|------------------|
-| **ProDoc** | MDX docs-as-code (guides, API-style samples, SDK-style content) | `/products/prodoc` | `/prodoc` (rewrites to `/docs`) |
-| **ProFeed** | Feedback capture, triage inbox, status workflow | `/products/profeed` | `/profeed`, `/profeed/inbox` |
-| **ProInsights** | Analytics dashboard over ProFeed data (charts, trends) | `/products/proinsights` | `/proinsights` (auth); `/preview/proinsights-mock` for screenshots |
-| **ProStyle** | Style guide & terminology consistency (concept) | `/products/prostyle` | — |
-| **ProReview** | Collaborative doc review workflow (concept) | `/products/proreview` | — |
-| **ProOps** | Docs operations, governance, release cadence (concept) | `/products/proops` | — |
+## Hosting Both Websites on Vercel (from this single repo)
 
-Overview of all six: `/products`
+You can deploy both sites directly from this repository by creating **two separate Vercel projects**:
 
-**Loop:** readers submit feedback on **ProDoc** → triage in **ProFeed** → metrics in **ProInsights**. **ProStyle**, **ProReview**, and **ProOps** are portfolio concept pages for the wider platform story.
+### 1. Portfolio Website
+1. In Vercel, click **Add New → Project** and select this repository.
+2. Set **Root Directory** to `portfolio`.
+3. Add environment variables from `portfolio/.env.example`:
+   - `NEXT_PUBLIC_SITE_URL` (your deployed portfolio URL)
+   - `RESEND_API_KEY`, `CONTACT_EMAIL`, `CONTACT_FROM_EMAIL` (for the contact form)
+4. Deploy!
 
-## Features
+### 2. ProDoc Product Website
+1. In Vercel, click **Add New → Project** again and select the same repository.
+2. Set **Root Directory** to `prodoc`.
+3. Add environment variables from `prodoc/.env.example`:
+   - `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`
+   - `PRODOC_ALLOWED_ORIGINS` (your deployed ProDoc origin)
+   - `GEMINI_API_KEY` (for ProAssist)
+   - `NEXT_PUBLIC_GITHUB_DOCS_REPO`, `NEXT_PUBLIC_GITHUB_DOCS_BRANCH`
+4. Deploy!
 
-- **Portfolio** — home, about, experience, skills, contact, product ecosystem cards
-- **ProDoc** — MDX documentation with section-level feedback widget
-- **ProFeed** — public feed, admin inbox (`/profeed/inbox`), customer portal (`/profeed/portal`)
-- **ProInsights** — Recharts dashboards fed from Supabase `feedback` data
-- **ProDoc Assistant** — site/docs-aware chat (optional Gemini key)
-- **Admin** — content dashboard at `/admin/dashboard` (separate from ProFeed triage)
+> **Optional:** If you later want two separate GitHub repositories, you can copy `portfolio/` into one repo and `prodoc/` into another — both folders have their own `package.json`, `next.config.ts`, `tsconfig.json`, `public/`, and `.env.example`.
 
-## Stack
+---
 
-- [Next.js](https://nextjs.org/) 16 (App Router) + React 19 + TypeScript + Tailwind CSS 4
-- [Supabase](https://supabase.com/) — Postgres, Auth, Storage (feedback + attachments)
-- [Recharts](https://recharts.org/) — ProInsights charts
-- MDX via `next-mdx-remote` (`content/docs/`)
+## Local Development
 
-## Local development
+Run either app independently:
 
-1. **Clone and install**
+```bash
+# Portfolio (http://127.0.0.1:3000)
+cd portfolio
+npm install
+npm run dev
 
-   ```bash
-   npm install
-   ```
-
-2. **Environment**
-
-   Copy `.env.example` to `.env.local` and set your Supabase project URL and anon key. Run SQL in `supabase/migrations/` (001 → 002 → 003 as noted in `.env.example`).
-
-3. **Run**
-
-   ```bash
-   npm run dev
-   ```
-
-   Open [http://127.0.0.1:3000](http://127.0.0.1:3000).
-
-4. **ProFeed / ProInsights (authenticated)**
-
-   In Supabase Auth, set `app_metadata.role` to `admin` or `customer` for your user. Then open `/profeed/inbox` or `/proinsights`.
-
-5. **Optional**
-
-   - `SUPABASE_SERVICE_ROLE_KEY` — attachment uploads and signed download URLs
-   - `GEMINI_API_KEY` — full ProDoc Assistant replies
-   - `npm run capture-previews` — regenerate home-page product screenshots under `public/portfolio/`
-
-## Deployment
-
-- **App:** [Vercel](https://vercel.com/) (or any Node host). Use the same env vars as `.env.example`.
-- **Database:** Supabase project; apply migrations once per environment.
-
-## License
-
-See [LICENSE](LICENSE).
+# ProDoc (e.g. http://127.0.0.1:3001)
+cd prodoc
+npm install
+npx next dev --webpack -H 127.0.0.1 -p 3001
+```
