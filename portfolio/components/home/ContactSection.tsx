@@ -277,7 +277,14 @@ export function ContactSection() {
                   <li key={link.icon}>
                     <a
                       href={link.href}
-                      className={contactCardClassName}
+                      title={
+                        link.icon === "mail"
+                          ? "Open in your default mail application"
+                          : link.icon === "phone"
+                            ? "Call phone number"
+                            : undefined
+                      }
+                      className={`${contactCardClassName} cursor-pointer`}
                       {...(link.external
                         ? { target: "_blank", rel: "noopener noreferrer" }
                         : {})}

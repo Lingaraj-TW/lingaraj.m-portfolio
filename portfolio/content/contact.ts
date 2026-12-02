@@ -2,8 +2,7 @@
 export function getPortfolioContactLink(): { value: string; href: string } {
   const raw =
     process.env.NEXT_PUBLIC_SITE_URL?.trim() ||
-    process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim() ||
-    process.env.NEXT_PUBLIC_VERCEL_URL?.trim();
+    process.env.VERCEL_PROJECT_PRODUCTION_URL?.trim();
 
   const href = raw
     ? raw.startsWith("http")
@@ -71,7 +70,7 @@ export const contactPage = {
       icon: "mail" as const,
       label: "Email",
       value: "lingaraj.m.tw@gmail.com",
-      href: "mailto:lingaraj.m.tw@gmail.com",
+      href: "mailto:lingaraj.m.tw@gmail.com?subject=Portfolio%20Inquiry",
       external: false,
     },
     {
@@ -164,7 +163,10 @@ export const footer = {
       href: "https://github.com/Lingaraj-TW",
       external: true,
     },
-    { label: "Email", href: "mailto:lingaraj.m.tw@gmail.com" },
+    {
+      label: "Email",
+      href: "mailto:lingaraj.m.tw@gmail.com?subject=Portfolio%20Inquiry",
+    },
     { label: "Phone", href: "tel:+919003863614" },
   ],
   builtWith: {
