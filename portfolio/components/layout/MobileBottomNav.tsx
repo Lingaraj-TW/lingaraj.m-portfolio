@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Briefcase, Home, Layers, Mail } from "lucide-react";
+import { Briefcase, FileCode2, Home, Layers, Mail } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -10,10 +10,16 @@ import { cn } from "@/lib/cn";
 import { navigateToHome } from "@/lib/navigate-home";
 import { useTheme } from "@/lib/use-theme";
 
-const SCROLL_SECTION_IDS = ["experience", "skills", "contact"] as const;
+const SCROLL_SECTION_IDS = [
+  "samples",
+  "experience",
+  "skills",
+  "contact",
+] as const;
 
 const NAV_ITEMS = [
   { label: "Home", href: "/", icon: Home },
+  { label: "Samples", href: "/#samples", icon: FileCode2 },
   { label: "Experience", href: "/#experience", icon: Briefcase },
   { label: "Skills", href: "/#skills", icon: Layers },
   { label: "Contact", href: "/#contact", icon: Mail },
@@ -59,6 +65,12 @@ function isNavItemActive(
 ): boolean {
   if (href === "/") {
     return pathname === "/" && activeSection === null;
+  }
+  if (
+    href === "/#samples" &&
+    (pathname === "/samples" || pathname.startsWith("/samples/"))
+  ) {
+    return true;
   }
   const hash = href.includes("#") ? href.split("#")[1] : null;
   if (hash && pathname === "/") {
@@ -128,7 +140,7 @@ export function MobileBottomNav() {
             <Link
               key={item.href}
               href={item.href}
-              className="relative flex min-w-[3.5rem] shrink-0 flex-col items-center gap-0.5 rounded-xl px-2.5 py-1.5 transition-colors duration-200"
+              className="relative flex min-w-[3.25rem] shrink-0 flex-col items-center gap-0.5 rounded-xl px-2 py-1.5 transition-colors duration-200 sm:min-w-[3.5rem] sm:px-2.5"
               onClick={
                 item.href === "/"
                   ? (event) => navigateToHome(event, "/")

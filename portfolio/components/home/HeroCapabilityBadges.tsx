@@ -2,12 +2,12 @@
 
 import { motion, useReducedMotion } from "framer-motion";
 import {
-  BarChart3,
   BookOpen,
-  Cog,
+  Code2,
+  FileText,
   Layers,
-  MessageSquare,
   Sparkles,
+  Terminal,
   type LucideIcon,
 } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -17,12 +17,12 @@ import { hero } from "@/content/homepage";
 const CYCLE_MS = 2500;
 
 const CAPABILITY_ICONS: Record<(typeof hero.capabilityPills)[number], LucideIcon> = {
-  "Documentation Platforms": Layers,
+  "API Documentation": Terminal,
   "AI Documentation": Sparkles,
-  "Developer Experience": Cog,
-  "Documentation Analytics": BarChart3,
-  "Feedback Operations": MessageSquare,
+  "Docs-as-Code": Code2,
   "SaaS Product Docs": BookOpen,
+  "Knowledge Bases": Layers,
+  "Structured Authoring": FileText,
 };
 
 export function HeroCapabilityBadges() {

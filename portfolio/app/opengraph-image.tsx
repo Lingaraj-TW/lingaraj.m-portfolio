@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
 export const alt =
-  "Linga Raj M — Senior Technical Writer & AI Documentation Engineer";
+  "Linga Raj M — Senior Technical Writer | AI Documentation";
 export const size = {
   width: 1200,
   height: 630,
@@ -11,10 +11,10 @@ export const size = {
 export const contentType = "image/png";
 
 const CAPABILITIES = [
-  "8+ Years Experience",
-  "AI Documentation & Agents",
-  "REST API / OpenAPI",
+  "API Documentation",
+  "AI Documentation",
   "Docs-as-Code (Hugo · Git)",
+  "OpenAPI / REST",
   "SaaS Knowledge Bases",
 ];
 
@@ -45,7 +45,7 @@ export default async function OpenGraphImage() {
           position: "relative",
         }}
       >
-        {/* Top bar: brand badge + domain */}
+        {/* Top bar: tagline + domain */}
         <div
           style={{
             display: "flex",
@@ -67,7 +67,7 @@ export default async function OpenGraphImage() {
               color: "#E9D5FF",
             }}
           >
-            Portfolio · Chennai, India
+            Clear Docs. Better Products.
           </div>
           <div
             style={{
@@ -106,7 +106,7 @@ export default async function OpenGraphImage() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={photoSrc}
-                alt="Linga Raj M"
+                alt="Linga Raj M — Senior Technical Writer | AI Documentation"
                 width={174}
                 height={174}
                 style={{
@@ -146,7 +146,7 @@ export default async function OpenGraphImage() {
                 lineHeight: 1.25,
               }}
             >
-              Senior Technical Writer &amp; AI Documentation Engineer
+              Senior Technical Writer | AI Documentation
             </div>
             <div
               style={{
@@ -156,8 +156,8 @@ export default async function OpenGraphImage() {
                 marginTop: "4px",
               }}
             >
-              Designing SaaS documentation ecosystems, OpenAPI references,
-              Docs-as-Code portals, and AI-assisted documentation workflows.
+              I build API docs and AI-assisted documentation workflows for SaaS
+              teams.
             </div>
           </div>
         </div>

@@ -27,7 +27,7 @@ export function ProfilePhoto({ className = "" }: ProfilePhotoProps) {
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src="/images/profile-photo.jpg"
-        alt="Linga Raj M — Senior Technical Writer"
+        alt="Linga Raj M — Senior Technical Writer | AI Documentation"
         className="profile-photo-img"
         style={{
           width: "100%",

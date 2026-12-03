@@ -12,7 +12,7 @@ import { primaryNav, type PrimaryNavItem } from "@/content/navigation";
 import { navigateToHome } from "@/lib/navigate-home";
 import { scrollToSectionId } from "@/lib/scroll-to-section";
 
-const SCROLL_SECTION_IDS = ["experience", "skills", "contact"] as const;
+const SCROLL_SECTION_IDS = ["samples", "experience", "skills", "contact"] as const;
 
 /** No nav highlight while the hero is in view */
 const HERO_SCROLL_CLEAR_PX = 180;
@@ -177,7 +177,11 @@ export function Navbar({
 
   const renderNavItem = (item: PrimaryNavItem, onNavigate?: () => void) => {
     if (isScrollNavItem(item)) {
-      const active = onHome && activeHashSection === item.sectionId;
+      const onSampleRoute =
+        item.sectionId === "samples" &&
+        (pathname === "/samples" || pathname.startsWith("/samples/"));
+      const active =
+        onSampleRoute || (onHome && activeHashSection === item.sectionId);
       return (
         <a
           href={scrollSectionHref(item.sectionId, onHome)}

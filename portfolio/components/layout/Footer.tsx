@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Mail, Phone, type LucideIcon } from "lucide-react";
+import { Mail, type LucideIcon } from "lucide-react";
 
 import { GitHubIcon } from "@/components/icons/GitHubIcon";
 import { LinkedInIcon } from "@/components/icons/LinkedInIcon";
@@ -14,7 +14,6 @@ const connectIconMap: Record<string, ConnectIcon> = {
   LinkedIn: LinkedInIcon,
   GitHub: GitHubIcon,
   Email: Mail,
-  Phone: Phone,
 };
 
 function FooterLinkGroup({
@@ -61,11 +60,11 @@ export function Footer() {
         <div className="site-footer-grid">
           <div className="site-footer-col site-footer-col--brand">
             <div className="site-footer-brand-row">
-              <div className="site-footer-avatar" aria-hidden>
-                <span className="site-footer-avatar-ring" />
+              <div className="site-footer-avatar">
+                <span className="site-footer-avatar-ring" aria-hidden />
                 <Image
                   src="/images/profile-photo.jpg"
-                  alt=""
+                  alt="Linga Raj M — Senior Technical Writer | AI Documentation"
                   width={44}
                   height={44}
                   className="site-footer-avatar-img"
@@ -131,7 +130,7 @@ export function Footer() {
         <div className="site-footer-legal">
           <p className="site-footer-bottom">
             <span className="site-footer-bottom-strong">{footer.builtWith.philosophy}</span>
-            <span className="site-footer-bottom-sep">-</span>
+            <span className="site-footer-bottom-sep">·</span>
             {footer.builtWith.powered}
           </p>
           <p className="site-footer-copyright">

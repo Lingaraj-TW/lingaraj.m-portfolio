@@ -6,10 +6,10 @@ import { useEffect, useMemo, useState } from "react";
 const STATIC_PREFIX = "Building ";
 
 const PHRASES = [
-  "Documentation Platforms",
-  "Knowledge Systems",
-  "AI Documentation Experiences",
-  "Documentation Ecosystems",
+  "API Documentation",
+  "AI-Assisted Workflows",
+  "Docs-as-Code Portals",
+  "Clear SaaS Guides",
 ] as const;
 
 const LONGEST_PHRASE = PHRASES.reduce(

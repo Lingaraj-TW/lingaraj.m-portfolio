@@ -274,7 +274,7 @@ export function PortfolioAssistant() {
                     Portfolio Assistant
                   </p>
                   <p className="text-[11px] text-muted-foreground">
-                    Ask about Linga Raj M&apos;s experience, skills &amp; contact
+                    Ask about work samples, experience, skills &amp; contact
                   </p>
                 </div>
               </div>
@@ -307,9 +307,9 @@ export function PortfolioAssistant() {
               {messages.length === 0 ? (
                 <div className="space-y-3">
                   <p className="text-[0.8125rem] leading-relaxed text-muted-foreground">
-                    Hi! Choose a quick question below or type your own to learn
-                    about Linga&apos;s technical writing background, API &amp;
-                    Docs-as-Code work, or availability.
+                    Hi! Choose a quick question below or type your own to explore
+                    Linga&apos;s work samples, API &amp; Docs-as-Code skills, or
+                    AI documentation workflows.
                   </p>
                   <div className="flex flex-wrap gap-1.5">
                     {PRESET_QUESTIONS.map((q) => (

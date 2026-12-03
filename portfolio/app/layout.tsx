@@ -31,31 +31,31 @@ const geistMono = Geist_Mono({
 
 const siteUrl = getPortfolioContactLink().href;
 const siteTitle =
-  "Linga Raj M — Senior Technical Writer & AI Documentation Engineer";
+  "Linga Raj M — Senior Technical Writer | AI Documentation";
 const siteDescription =
-  "Portfolio of Linga Raj M — 8+ years building SaaS documentation, REST API references, Docs-as-Code portals (Hugo, Docusaurus, Git), and AI documentation agents.";
+  "Clear Docs. Better Products. Portfolio of Linga Raj M — Senior Technical Writer | AI Documentation building API docs, Docs-as-Code workflows, and SaaS knowledge bases.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
     default: siteTitle,
-    template: "Linga Raj M | %s",
+    template: "%s | Linga Raj M — Senior Technical Writer | AI Documentation",
   },
   description: siteDescription,
   keywords: [
     "Linga Raj M",
     "Senior Technical Writer",
-    "AI Documentation Engineer",
+    "AI Documentation",
     "API Documentation",
     "Docs-as-Code",
     "SaaS Documentation",
-    "Swagger OpenAPI",
-    "Technical Writing Portfolio",
+    "OpenAPI",
+    "Hugo",
   ],
   openGraph: {
     type: "website",
     url: "/",
-    siteName: "Linga Raj M — Portfolio",
+    siteName: "Linga Raj M — Senior Technical Writer | AI Documentation",
     title: siteTitle,
     description: siteDescription,
   },

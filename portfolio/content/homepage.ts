@@ -1,85 +1,93 @@
 export const siteBrand = {
   name: "Linga Raj M",
-  subtitle: "Documentation Platform Strategist",
+  subtitle: "Senior Technical Writer | AI Documentation",
 };
 
 export const hero = {
-  eyebrow:
-    "Documentation Platform Strategist | Senior Technical Writer • Chennai, India",
-  headline: "Documentation Ecosystems for Modern SaaS Teams",
+  eyebrow: "Senior Technical Writer | AI Documentation • Chennai, India",
+  tagline: "Clear Docs. Better Products.",
+  headline:
+    "I build API docs and AI-assisted documentation workflows for SaaS teams.",
   subtitle:
-    "I design documentation platforms, AI-powered knowledge experiences, developer portals, feedback systems, and analytics-driven content ecosystems that improve product adoption and customer success.",
+    "I write REST API references, Docs-as-Code guides, SaaS knowledge bases, and AI-assisted documentation workflows in plain, structured English.",
   primaryCta: {
+    label: "View Work Samples",
+    href: "#samples",
+  },
+  secondaryCta: {
     label: "Contact Me",
     href: "#contact",
   },
-  secondaryCta: {
-    label: "View Experience",
-    href: "#experience",
-  },
   capabilityPills: [
-    "Documentation Platforms",
+    "API Documentation",
     "AI Documentation",
-    "Developer Experience",
-    "Documentation Analytics",
-    "Feedback Operations",
+    "Docs-as-Code",
     "SaaS Product Docs",
+    "Knowledge Bases",
+    "Structured Authoring",
   ],
 };
 
-export const achievementsSection = {
-  heading: "Key achievements",
+export const workSamplesSection = {
+  eyebrow: "Work Samples",
+  title: "Fictional documentation samples and workflows",
   description:
-    "Documentation architecture, knowledge programs, and AI workflow automation — outcomes that scale documentation like a product.",
+    "Original, non-confidential examples showing how I structure API references, Hugo Docs-as-Code pipelines, and AI-assisted release notes.",
+};
+
+export const achievementsSection = {
+  heading: "Key highlights",
+  description:
+    "Focused on clear writing, structured Docs-as-Code workflows, and practical AI-assisted documentation.",
 };
 
 export const highlights = [
   {
     icon: "bot" as const,
-    title: "AI agents & automated doc workflows",
-    body: "Designed and implemented multiple AI agents — including a Technical Writer Support Agent, Release Notes Generator, Communications Agent, and API Documentation Agents — plus AI-assisted API workflows.",
+    title: "AI-assisted documentation workflows",
+    body: "Design repeatable AI agent workflows for release notes, API doc drafts, and team updates with human editorial review before publishing.",
     featured: true,
   },
   {
     icon: "trendingUp" as const,
-    title: "Docs-as-Code & Document360 KB from scratch",
-    body: "Implemented a Hugo, Git, and VS Code Docs-as-Code publishing workflow at Cognizant, and designed EvoSuite's Document360 knowledge base from scratch with IA, taxonomy, templates, and governance.",
+    title: "Docs-as-Code & knowledge bases",
+    body: "Build version-controlled documentation portals using Hugo, Docusaurus, Git, and Markdown, plus structured SaaS knowledge bases.",
   },
   {
     icon: "award" as const,
-    title: "Independent ownership & localization",
-    body: "Served as sole Technical Writer across two organizations (Evora and Grab A Grub), owning end-to-end documentation lifecycles and delivering English source content for German and Spanish localization.",
+    title: "REST API & developer guides",
+    body: "Write clear endpoint references, request/response examples, authentication steps, and troubleshooting guides using OpenAPI and Postman.",
   },
 ] as const;
 
-/** What I deliver — pillars and hiring CTA (toolkit lives in #skills). */
+/** What I build — 3 core areas + collaboration CTA. */
 export const closingSection = {
   eyebrow: "What I build",
-  title: "Documentation ecosystems that improve adoption and DX",
+  title: "Clear documentation for modern SaaS teams",
   description:
-    "I build documentation platforms engineers trust and customers actually use — with AI assistance, feedback loops, and analytics that close the improvement cycle.",
+    "I create structured API guides, Docs-as-Code portals, and human-reviewed AI workflows that help developers and end users get answers fast.",
   pillars: [
     {
       icon: "fileCode" as const,
-      title: "Documentation platforms",
-      body: "Docs-as-Code pipelines, MDX authoring, API references, and developer portals aligned with release trains.",
+      title: "API & developer docs",
+      body: "OpenAPI specifications, endpoint references, request/response examples, and clear error documentation.",
     },
     {
       icon: "sparkles" as const,
-      title: "AI-powered knowledge systems",
-      body: "Citation-based assistants, smart search, and content gap detection — not generic AI filler.",
+      title: "AI-assisted doc workflows",
+      body: "Structured prompts and agent pipelines for release notes and doc drafts with mandatory human review.",
     },
     {
       icon: "loop" as const,
-      title: "Feedback-driven improvement",
-      body: "Reader signals, triage workflows, and analytics loops that continuously raise documentation quality.",
+      title: "Docs-as-Code publishing",
+      body: "Hugo and Docusaurus portals managed in Git with clean folder structures, templates, and peer reviews.",
     },
   ],
   cta: {
-    headline: "Let's build documentation that scales with your product",
-    subline: "Open to full-time, contract, and freelance roles — remote or on-site in India.",
+    headline: "Let's connect on documentation and AI workflows",
+    subline: "Open to collaboration and knowledge sharing.",
     actions: [
-      { label: "View skills", href: "#skills", variant: "secondary" as const },
+      { label: "View Work Samples", href: "#samples", variant: "secondary" as const },
       {
         label: "Download resume",
         href: "/downloads/Linga_Raj_M_Resume.pdf",

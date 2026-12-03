@@ -76,7 +76,7 @@ export const ContactMessageEditor = forwardRef<
       StarterKit,
       UnderlineExtension,
       Placeholder.configure({
-        placeholder: "Tell me about the role, timeline, or project...",
+        placeholder: "Share your topic, question, or collaboration idea...",
       }),
     ],
     content: value || "",

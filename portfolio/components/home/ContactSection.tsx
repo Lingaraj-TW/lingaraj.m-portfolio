@@ -1,7 +1,16 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { ChevronDown, Globe, Mail, Phone, Send, type LucideIcon } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import {
+  Check,
+  ChevronDown,
+  Copy,
+  ExternalLink,
+  Globe,
+  Mail,
+  Send,
+  type LucideIcon,
+} from "lucide-react";
 
 import {
   ContactMessageEditor,
@@ -41,12 +50,10 @@ const initialForm: FormState = {
 
 function getDirectContactItems() {
   const portfolio = getPortfolioContactLink();
-  const phone = contactPage.links.find((l) => l.icon === "phone");
   const mail = contactPage.links.find((l) => l.icon === "mail");
   const linkedin = contactPage.links.find((l) => l.icon === "linkedin");
 
   return [
-    phone!,
     mail!,
     linkedin!,
     {
@@ -59,8 +66,7 @@ function getDirectContactItems() {
   ];
 }
 
-const directIcons: Record<"phone" | "mail" | "linkedin" | "globe", DirectIcon> = {
-  phone: Phone,
+const directIcons: Record<"mail" | "linkedin" | "globe", DirectIcon> = {
   mail: Mail,
   linkedin: LinkedInIcon,
   globe: Globe,
@@ -68,14 +74,125 @@ const directIcons: Record<"phone" | "mail" | "linkedin" | "globe", DirectIcon> =
 
 const MESSAGE_MIN = 10;
 const MESSAGE_MAX = 2000;
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+function getRecipientEmail(): string {
+  return (
+    contactPage.links.find((l) => l.icon === "mail")?.value ??
+    "lingaraj.m.tw@gmail.com"
+  );
+}
+
+type EmailComposePayloads = {
+  mailtoHref: string;
+  gmailHref: string;
+  copyText: string;
+};
+
+function buildEmailComposePayloads(
+  name: string,
+  email: string,
+  subjectValue: ContactSubjectValue,
+  messageText: string,
+): EmailComposePayloads {
+  const subjectLabel =
+    contactSubjectOptions.find((opt) => opt.value === subjectValue)?.label ??
+    subjectValue;
+  const recipient = getRecipientEmail();
+  const subject = `[Portfolio] ${subjectLabel} — from ${name.trim()}`;
+  const body = [
+    `Name: ${name.trim()}`,
+    `Email: ${email.trim()}`,
+    `Subject: ${subjectLabel}`,
+    "",
+    messageText.trim(),
+  ].join("\n");
+
+  const encodedSubject = encodeURIComponent(subject);
+  const encodedBody = encodeURIComponent(body);
+
+  return {
+    mailtoHref: `mailto:${recipient}?subject=${encodedSubject}&body=${encodedBody}`,
+    gmailHref: `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(recipient)}&su=${encodedSubject}&body=${encodedBody}`,
+    copyText: `To: ${recipient}\nSubject: ${subject}\n\n${body}`,
+  };
+}
+
+function validateContactForm(
+  form: FormState,
+  messagePlain: string,
+): string | null {
+  if (form.name.trim().length < 2) {
+    return "Please enter your name (at least 2 characters).";
+  }
+  if (!EMAIL_RE.test(form.email.trim())) {
+    return "Please enter a valid email address.";
+  }
+  if (!form.subject) {
+    return "Please select a subject.";
+  }
+  if (messagePlain.length < MESSAGE_MIN) {
+    return `Message must be at least ${MESSAGE_MIN} characters.`;
+  }
+  if (messagePlain.length > MESSAGE_MAX) {
+    return `Message must be ${MESSAGE_MAX} characters or fewer.`;
+  }
+  return null;
+}
 
 export function ContactSection() {
   const directContactItems = getDirectContactItems();
+  const recipientEmail = getRecipientEmail();
   const messageEditorRef = useRef<ContactMessageEditorHandle>(null);
   const [form, setForm] = useState<FormState>(initialForm);
   const [submitting, setSubmitting] = useState(false);
-  const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
+  const [status, setStatus] = useState<"idle" | "success" | "mailto" | "error">("idle");
   const [errorMessage, setErrorMessage] = useState("");
+  const [composePayloads, setComposePayloads] = useState<EmailComposePayloads | null>(null);
+  const [copiedFallback, setCopiedFallback] = useState(false);
+  const [emailServiceConfigured, setEmailServiceConfigured] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/contact")
+      .then((res) => (res.ok ? (res.json() as Promise<{ configured?: boolean }>) : null))
+      .then((data) => {
+        if (active && typeof data?.configured === "boolean") {
+          setEmailServiceConfigured(data.configured);
+        }
+      })
+      .catch(() => {
+        /* Fallback handled on submit */
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  function openInEmailApp(messagePlain: string) {
+    if (!form.subject) return;
+    const payloads = buildEmailComposePayloads(
+      form.name,
+      form.email,
+      form.subject,
+      messagePlain,
+    );
+    setComposePayloads(payloads);
+    setCopiedFallback(false);
+    setStatus("mailto");
+    window.location.href = payloads.mailtoHref;
+  }
+
+  async function handleCopyFallback() {
+    if (!composePayloads) return;
+    try {
+      await navigator.clipboard.writeText(composePayloads.copyText);
+      setCopiedFallback(true);
+      setTimeout(() => setCopiedFallback(false), 2000);
+    } catch {
+      /* ignore clipboard denial */
+    }
+  }
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -85,14 +202,15 @@ export function ContactSection() {
     const messageHtml = messageEditorRef.current?.getHtml() ?? form.message;
     const messagePlain = messageEditorRef.current?.getText().trim() ?? "";
 
-    if (messagePlain.length < MESSAGE_MIN) {
+    const validationError = validateContactForm(form, messagePlain);
+    if (validationError) {
       setStatus("error");
-      setErrorMessage(`Message must be at least ${MESSAGE_MIN} characters.`);
+      setErrorMessage(validationError);
       return;
     }
-    if (messagePlain.length > MESSAGE_MAX) {
-      setStatus("error");
-      setErrorMessage(`Message must be ${MESSAGE_MAX} characters or fewer.`);
+
+    if (emailServiceConfigured === false) {
+      openInEmailApp(messagePlain);
       return;
     }
 
@@ -109,6 +227,12 @@ export function ContactSection() {
       });
       const data = (await res.json()) as { ok?: boolean; error?: string };
 
+      if (res.status === 503) {
+        setEmailServiceConfigured(false);
+        openInEmailApp(messagePlain);
+        return;
+      }
+
       if (!res.ok || !data.ok) {
         setStatus("error");
         setErrorMessage(
@@ -121,8 +245,7 @@ export function ContactSection() {
       setForm(initialForm);
       messageEditorRef.current?.clear();
     } catch {
-      setStatus("error");
-      setErrorMessage("Network error. Please check your connection and try again.");
+      openInEmailApp(messagePlain);
     } finally {
       setSubmitting(false);
     }
@@ -142,11 +265,10 @@ export function ContactSection() {
             <span className="inline-flex flex-wrap items-baseline justify-center gap-x-2">
               <span>{contactPage.connectLead}</span>
               <ContactRoleFade words={contactOpportunityRoles} />
-              <span>opportunities</span>
             </span>
           </h2>
           <p className="mt-2 text-sm text-muted-foreground">
-            I&apos;ll get back to you within 24 hours.
+            {contactPage.intro}
           </p>
         </div>
 
@@ -255,6 +377,53 @@ export function ContactSection() {
                 Message sent! I&apos;ll get back to you within 24 hours.
               </p>
             )}
+            {status === "mailto" && composePayloads && (
+              <div
+                className="flex flex-col gap-3 rounded-xl border border-accent/30 bg-accent/10 px-4 py-3.5 text-sm text-foreground"
+                role="status"
+              >
+                <p className="leading-relaxed">
+                  Ready to send to{" "}
+                  <span className="font-medium text-accent">{recipientEmail}</span>.
+                  If your browser didn&apos;t launch an email app automatically, choose an option below:
+                </p>
+                <div className="flex flex-wrap items-center gap-2">
+                  <a
+                    href={composePayloads.gmailHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-accent px-3.5 py-1.5 text-xs font-semibold text-white transition hover:opacity-90"
+                  >
+                    Open in Gmail
+                    <ExternalLink className="h-3.5 w-3.5" aria-hidden />
+                  </a>
+                  <a
+                    href={composePayloads.mailtoHref}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-accent/40 bg-background/80 px-3.5 py-1.5 text-xs font-semibold text-accent transition hover:border-accent hover:bg-background"
+                  >
+                    <Mail className="h-3.5 w-3.5" aria-hidden />
+                    Default Email App
+                  </a>
+                  <button
+                    type="button"
+                    onClick={handleCopyFallback}
+                    className="inline-flex items-center gap-1.5 rounded-full border border-border-card bg-background/80 px-3.5 py-1.5 text-xs font-medium text-foreground transition hover:border-accent/40"
+                  >
+                    {copiedFallback ? (
+                      <>
+                        <Check className="h-3.5 w-3.5 text-accent" aria-hidden />
+                        Copied
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="h-3.5 w-3.5" aria-hidden />
+                        Copy Message
+                      </>
+                    )}
+                  </button>
+                </div>
+              </div>
+            )}
             {status === "error" && (
               <p
                 className="rounded-xl border border-secondary-accent/40 bg-secondary-accent/10 px-4 py-3 text-sm text-foreground"
@@ -280,9 +449,7 @@ export function ContactSection() {
                       title={
                         link.icon === "mail"
                           ? "Open in your default mail application"
-                          : link.icon === "phone"
-                            ? "Call phone number"
-                            : undefined
+                          : undefined
                       }
                       className={`${contactCardClassName} cursor-pointer`}
                       {...(link.external

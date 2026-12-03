@@ -17,12 +17,13 @@ export function HeroSection() {
       <div className="home-content hero-grid relative z-[1]">
         <div className="hero-grid__main min-w-0">
           <motion.p
-            className="hero-eyebrow relative z-[1] max-w-full text-xs font-medium tracking-normal text-muted-foreground md:text-sm md:whitespace-nowrap"
+            className="hero-eyebrow relative z-[1] max-w-full text-xs font-medium tracking-normal text-muted-foreground md:text-sm"
             initial={{ opacity: 0, y: 4 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1, duration: 0.6, ease: "easeOut" }}
           >
-            {hero.eyebrow}
+            {hero.eyebrow} ·{" "}
+            <span className="font-semibold text-accent">{hero.tagline}</span>
           </motion.p>
 
           <motion.h1

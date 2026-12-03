@@ -103,9 +103,7 @@ function TimelineCard({
 
             <p className="mt-1 flex items-center gap-1.5 text-xs text-muted-foreground">
               <Briefcase className="h-3.5 w-3.5 shrink-0 opacity-80" strokeWidth={1.75} aria-hidden />
-              <span>
-                {job.employmentType} · {job.period}
-              </span>
+              <span>{job.period}</span>
             </p>
 
             <p className="mt-1 flex items-center gap-1.5 text-xs text-muted-foreground">
@@ -275,7 +273,7 @@ function ExperienceTimelineBody({
       <ol className="relative m-0 list-none space-y-5 p-0 sm:space-y-6">
         {experience.map((job, index) => (
           <TimelineCard
-            key={`${job.org}-${job.period}`}
+            key={`${job.org}-${index}`}
             job={job}
             index={index}
             isActive={index === activeIndex}

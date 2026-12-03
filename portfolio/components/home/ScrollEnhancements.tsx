@@ -4,13 +4,15 @@ import { usePathname } from "next/navigation";
 import { useState, useEffect, useCallback } from "react";
 
 import { NavScrollProgress } from "@/components/layout/NavScrollProgress";
-import { scrollSections } from "@/content/navigation";
 import { scrollToSectionId } from "@/lib/scroll-to-section";
 
 const sections = [
   { id: "hero", label: "Home" },
-  { id: "work-with-me", label: "What I deliver" },
-  ...scrollSections.map((s) => ({ id: s.id, label: s.label })),
+  { id: "samples", label: "Samples" },
+  { id: "work-with-me", label: "What I build" },
+  { id: "experience", label: "Experience" },
+  { id: "skills", label: "Skills" },
+  { id: "contact", label: "Contact" },
 ];
 
 export function ScrollEnhancements() {

@@ -49,8 +49,8 @@ async function queryGemini(turns: ChatTurn[]): Promise<string | null> {
   const systemInstruction = {
     parts: [
       {
-        text: `You are the portfolio AI assistant for Linga Raj M (Senior Technical Writer & Documentation Platform Strategist).
-Answer visitors' questions accurately and concisely (2–4 sentences or short bullets) using ONLY the facts below. Do not invent employers, metrics, or skills not listed.
+        text: `You are the portfolio AI assistant for Linga Raj M (Senior Technical Writer | AI Documentation).
+Answer visitors' questions accurately and concisely (2–4 sentences or short bullets) in simple English using ONLY the facts below. Do not invent employers, metrics, dates, or skills not listed.
 
 ${buildPortfolioKnowledgeText()}`,
       },

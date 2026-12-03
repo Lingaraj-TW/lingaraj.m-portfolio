@@ -5,15 +5,23 @@ import {
   type ContactSubjectValue,
 } from "@/content/contact";
 
+export const dynamic = "force-dynamic";
+
+export async function GET() {
+  return NextResponse.json({
+    configured: Boolean(process.env.RESEND_API_KEY?.trim()),
+  });
+}
+
 const SUBJECT_VALUES = new Set<ContactSubjectValue>(
   contactSubjectOptions.map((o) => o.value),
 );
 
 const SUBJECT_LABELS: Record<ContactSubjectValue, string> = {
-  "full-time": "Full-time Role",
-  contract: "Contract",
-  freelance: "Freelance",
   collaboration: "Collaboration",
+  "knowledge-sharing": "Knowledge Sharing",
+  "api-docs": "API & Docs-as-Code",
+  "ai-docs": "AI Documentation",
   other: "Other",
 };
 
@@ -177,20 +185,28 @@ export async function POST(request: Request) {
   const fromEmail =
     process.env.CONTACT_FROM_EMAIL?.trim() || "onboarding@resend.dev";
 
-  const res = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${apiKey}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      from: fromEmail,
-      to: [toEmail],
-      reply_to: email,
-      subject: `[Portfolio] ${subjectLabel} — from ${name}`,
-      html: buildEmailHtml(name, email, subjectLabel, message),
-    }),
-  });
+  let res: Response;
+  try {
+    res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        from: fromEmail,
+        to: [toEmail],
+        reply_to: email,
+        subject: `[Portfolio] ${subjectLabel} — from ${name}`,
+        html: buildEmailHtml(name, email, subjectLabel, message),
+      }),
+    });
+  } catch {
+    return NextResponse.json(
+      { ok: false, error: "Could not reach email service. Please try again." },
+      { status: 502 },
+    );
+  }
 
   if (!res.ok) {
     let detail = "Failed to send message. Please try again.";

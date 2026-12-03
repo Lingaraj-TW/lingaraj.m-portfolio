@@ -8,7 +8,6 @@ export type ExperienceEntry = {
   orgContext?: string;
   role: string;
   roleDetail?: string;
-  employmentType: string;
   period: string;
   location: string;
   bullets: string[];
@@ -35,7 +34,6 @@ export const experience: ExperienceEntry[] = [
     orgContext: "TriZetto QNXT · Healthcare SaaS Platform",
     role: "Senior Technical Writer",
     roleDetail: "Senior Associate",
-    employmentType: "Full-time",
     period: "Oct 2024 – Present",
     location: "Chennai, India",
     current: true,
@@ -65,7 +63,6 @@ export const experience: ExperienceEntry[] = [
     org: "Evora IT Solutions Pvt. Ltd.",
     orgContext: "EvoSuite · SAP ERP SaaS Platform",
     role: "Technical Writer",
-    employmentType: "Full-time",
     period: "Jun 2022 – Oct 2024",
     location: "Bengaluru, India",
     tags: [
@@ -88,7 +85,6 @@ export const experience: ExperienceEntry[] = [
   {
     org: "Grab A Grub Services Pvt. Ltd.",
     role: "Technical Writer",
-    employmentType: "Full-time",
     period: "Aug 2021 – Jun 2022",
     location: "Bengaluru, India",
     tags: [
@@ -108,7 +104,6 @@ export const experience: ExperienceEntry[] = [
   {
     org: "Cades Studec Technologies India Pvt. Ltd.",
     role: "Technical Writer",
-    employmentType: "Full-time",
     period: "Mar 2018 – Aug 2021",
     location: "Bengaluru, India",
     tags: [

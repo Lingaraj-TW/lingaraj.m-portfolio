@@ -16,18 +16,18 @@ export function getPortfolioContactLink(): { value: string; href: string } {
   };
 }
 
-/** Rotating opportunity types in the contact section hero. */
+/** Rotating focus topics in the contact section hero. */
 export const contactOpportunityRoles = [
-  "Technical Writing",
   "API Documentation",
   "Docs-as-Code",
+  "AI Documentation",
 ] as const;
 
 export const contactSubjectOptions = [
-  { value: "full-time", label: "Full-time Role" },
-  { value: "contract", label: "Contract" },
-  { value: "freelance", label: "Freelance" },
   { value: "collaboration", label: "Collaboration" },
+  { value: "knowledge-sharing", label: "Knowledge Sharing" },
+  { value: "api-docs", label: "API & Docs-as-Code" },
+  { value: "ai-docs", label: "AI Documentation" },
   { value: "other", label: "Other" },
 ] as const;
 
@@ -50,22 +50,14 @@ export const contactPage = {
   metadata: {
     title: "Contact",
     description:
-      "Get in touch for documentation strategy, contract technical writing, or full-time roles.",
+      "Open to collaboration and knowledge sharing. Get in touch about API docs, Docs-as-Code, or AI documentation.",
   },
   heading: "Contact",
-  intro:
-    "Say hello for documentation strategy, contract technical writing, or full-time roles.",
-  connectLead: "Let's connect for",
+  intro: "Open to collaboration and knowledge sharing.",
+  connectLead: "Let's connect on",
   directContactLabel: "Direct Contact",
   madeInIndia: "Made with ♥ in India",
   links: [
-    {
-      icon: "phone" as const,
-      label: "Phone",
-      value: "+91 90038 63614",
-      href: "tel:+919003863614",
-      external: false,
-    },
     {
       icon: "mail" as const,
       label: "Email",
@@ -93,13 +85,12 @@ export const contactPage = {
 export const quickFacts = {
   title: "Quick Facts",
   footerNote:
-    "Built by Linga Raj M — Senior Technical Writer & Documentation Platform Strategist.",
+    "Built by Linga Raj M — Senior Technical Writer | AI Documentation.",
   rows: [
     {
       label: "Availability",
       values: [
-        { text: "Chennai · Bangalore · Hyderabad (On-site)", muted: false },
-        { text: "Remote · India & International", muted: true },
+        { text: "Open to collaboration and knowledge sharing.", muted: false },
       ],
     },
     {
@@ -144,10 +135,11 @@ export const quickFacts = {
 export const footer = {
   brand: {
     description:
-      "Documentation infrastructure for SaaS and enterprise product teams.",
+      "Clear Docs. Better Products. API docs, Docs-as-Code workflows, and AI-assisted documentation.",
   },
   navigate: [
     { label: "Home", href: "/" },
+    { label: "Samples", href: "/#samples" },
     { label: "Experience", href: "/#experience" },
     { label: "Skills", href: "/#skills" },
     { label: "Contact", href: "/#contact" },
@@ -167,14 +159,12 @@ export const footer = {
       label: "Email",
       href: "mailto:lingaraj.m.tw@gmail.com?subject=Portfolio%20Inquiry",
     },
-    { label: "Phone", href: "tel:+919003863614" },
   ],
   builtWith: {
-    philosophy: "Built with Docs-as-Code philosophy",
-    powered: "Powered by real documentation workflows",
+    philosophy: "Clear Docs. Better Products.",
+    powered: "API Docs · Docs-as-Code · AI Documentation",
   },
   /** @deprecated Use footer.builtWith — kept for simple consumers */
-  tagline:
-    "Built with Docs-as-Code philosophy · Powered by real documentation workflows",
-  copyright: "Linga Raj M — Senior Technical Writer",
+  tagline: "Clear Docs. Better Products.",
+  copyright: "Linga Raj M — Senior Technical Writer | AI Documentation",
 };
